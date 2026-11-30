@@ -1,0 +1,26 @@
+---
+interface Item {
+	href: string;
+	title: string;
+	description: string;
+}
+
+interface Props {
+	items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="tiles">
+	{
+		items.map((item) => (
+			<li>
+				<a href={item.href}>
+					<h2>{item.title}</h2>
+					{item.description && <p>{item.description}</p>}
+				</a>
+			</li>
+		))
+	}
+</ul>

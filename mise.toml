@@ -1,0 +1,67 @@
+# Project tools and thin tasks. Usage: contributing/development.md
+
+[tools]
+node = "24.20.0"
+hk = "1.58.1"
+pitchfork = "2.36.0"
+
+[env]
+HK_MISE = "1"
+# Home ~/.npm is not writable in this environment; keep the cache in-repo (gitignored).
+NPM_CONFIG_CACHE = "{{config_root}}/.local/npm-cache"
+# Telemetry tries to mkdir ~/.config/astro (not writable here).
+ASTRO_TELEMETRY_DISABLED = "1"
+
+[tasks.host-tool-check]
+description = "Check host tools from .bootstrap/host-tools.conf (no installs)"
+run = "sh .bootstrap/host-tool-check"
+
+[tasks.preload]
+description = "Install hk git hooks and npm dependencies"
+run = [
+  "hk install",
+  "npm install",
+]
+[tasks.clean-preload]
+description = "Remove hk hooks"
+run = "hk uninstall || true"
+
+[tasks.dev]
+description = "Astro dev server with hot reload (foreground)"
+run = "npm run dev -- --host 127.0.0.1 --port 4321"
+
+[tasks.up]
+description = "Start the Astro preview daemon (pitchfork)"
+run = "pitchfork start -l"
+
+[tasks.down]
+description = "Stop the Astro preview daemon (pitchfork)"
+run = "pitchfork stop -l"
+
+[tasks.status]
+description = "Show Pitchfork daemon status"
+run = "pitchfork list"
+
+[tasks.dev-drafts]
+description = "Astro dev server including draft posts (SHOW_DRAFTS=1)"
+run = "SHOW_DRAFTS=1 npm run dev -- --host 127.0.0.1 --port 4321"
+
+[tasks.new-post]
+description = "Create a draft Markdoc post under src/content/blog/"
+run = "python3 .tasks/new_post.py"
+
+[tasks.build]
+description = "Build the static site into dist/"
+run = "npm run build"
+
+[tasks.preview]
+description = "Serve the last production build"
+run = "npm run preview -- --host 127.0.0.1 --port 4321"
+
+[tasks.check]
+description = "Run hk checks on the full tree (no writes)"
+run = "hk check --all"
+
+[tasks.format]
+description = "Apply hk fixes on the full tree (trailing whitespace + final newlines)"
+run = "hk fix --all"

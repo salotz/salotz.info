@@ -1,0 +1,18 @@
+---
+interface Props {
+	date: Date;
+	format?: 'long' | 'iso';
+}
+
+const { date, format = 'long' } = Astro.props;
+const text =
+	format === 'iso'
+		? date.toLocaleDateString('en-CA')
+		: date.toLocaleDateString('en-us', {
+				year: 'numeric',
+				month: 'short',
+				day: 'numeric',
+			});
+---
+
+<time datetime={date.toISOString()}>{text}</time>

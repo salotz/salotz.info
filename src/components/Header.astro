@@ -1,0 +1,60 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header>
+	<nav>
+		<p class="brand">
+			<a href="/">{SITE_TITLE}</a>
+		</p>
+		<div class="internal-links">
+			<HeaderLink href="/">Home</HeaderLink>
+			<HeaderLink href="/software/">Software</HeaderLink>
+			<HeaderLink href="/blog/">Blog</HeaderLink>
+		</div>
+	</nav>
+</header>
+<style>
+	header {
+		margin: 0;
+		padding: 0 1rem;
+		border-bottom: 1px solid var(--rule);
+		background: var(--bg);
+	}
+
+	.brand {
+		margin: 0;
+		font-family: var(--font-ui);
+		font-size: 0.95rem;
+		font-weight: 700;
+	}
+
+	.brand a,
+	.brand a.active {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		max-width: var(--measure-wide);
+		margin: 0 auto;
+		gap: 1rem;
+	}
+
+	nav a {
+		padding: 0.85rem 0.4rem;
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	.internal-links {
+		display: flex;
+		flex-wrap: wrap;
+		font-family: var(--font-ui);
+		font-size: 0.95rem;
+	}
+</style>

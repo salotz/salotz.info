@@ -1,0 +1,11 @@
+#:schema https://pitchfork.jdx.dev/schema.json
+
+# Named project daemons. Foreground recipe remains `mise run dev`.
+# Operator catalog: `mise run up` / `down` / `status` (not raw pitchfork).
+# https://pitchfork.jdx.dev/guides/mise-integration
+
+[daemons.dev]
+run = "npm run dev -- --host 127.0.0.1 --port $PORT"
+mise = true
+port = 4321
+ready_http = { url = "http://127.0.0.1:4321/", timeout = "30s" }

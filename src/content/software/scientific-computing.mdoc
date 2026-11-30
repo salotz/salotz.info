@@ -1,0 +1,49 @@
+---
+title: Scientific Software
+description: wepy, geomm, and mastic — simulation and molecular analysis.
+order: 2
+---
+
+## wepy
+
+Repo: <https://github.com/ADicksonLab/wepy>
+
+`wepy` is a pure-python framework and library I wrote to support my PhD thesis work in doing **weighted ensemble** simulations of drug binding via the [OpenMM extension](http://openmm.org/).
+
+It has been used in drug discovery at a number of companies primarily for a range of use cases in target protein investigations.
+
+The main feature of `wepy` was to add support for fast prototyping new **resampling** algorithms that are substantially more flexible & complex than other libraries allowed for.
+
+It also has support for a general purpose random-access single-file database format in HDF5 that drastically simplifies the organization of simulation data as well as making it cross-platform; avoiding bugs such as those arising from differences in lexical sorting of file names between different OSes.
+
+`wepy` simulations are assembled and configured in python and avoids the complexities of dealing with various static configuration files (which are really only necessary for allowing untrusted users to customize behavior).
+
+`wepy` is highly customizable while still isolating each component making it very simple to extend only the things you need.
+
+## ppm-python
+
+Repo: <https://github.com/examol-corp/ppm-python>
+
+This is a Python wrapper around the ppm software from Wompil Im that is used in the OPM database and CHARMM-GUI molecular simulation system builder.
+
+This wrapper makes it easy to integrate membrane orientation and placement of proteins into your own workflows without going through a web server.
+
+## geomm
+
+Repo: <https://github.com/ADicksonLab/geomm>
+
+`geomm` is a python library that provides pure-function implementations for common computations in biophysics.
+
+It is mainly a response to most libraries in the field of biophysics all having mutually incompatible in-memory object representations and the need to convert between all of them when composing them.
+
+## mastic
+
+Repo: <https://github.com/ADicksonLab/mastic>
+
+This is a library for profiling arbitrary inter-molecular interactions in molecular systems.
+
+It provides automatic detection of functional groups through `rdkit` but also allows you to define your own definitions for functional groups.
+
+It provides a library of common functional groups for profiling, but this is extensible as well.
+
+Results come as pure-python objects as well as pandas tables which can then be exported to any format or database.

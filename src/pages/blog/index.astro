@@ -1,0 +1,23 @@
+---
+import FormattedDate from '../../components/FormattedDate.astro';
+import Site from '../../layouts/Site.astro';
+import { SITE_DESCRIPTION } from '../../consts';
+import { loadBlogPosts } from '../../lib/posts';
+
+const posts = await loadBlogPosts();
+---
+
+<Site title="Blog" description={SITE_DESCRIPTION}>
+	<ol class="log">
+		{
+			posts.map((post) => (
+				<li>
+					<a href={`/blog/${post.id}/`}>
+						<FormattedDate date={post.data.pubDate} format="iso" />
+						<span>{post.data.title}</span>
+					</a>
+				</li>
+			))
+		}
+	</ol>
+</Site>

@@ -1,0 +1,17 @@
+---
+import TileList from '../../components/TileList.astro';
+import Site from '../../layouts/Site.astro';
+import { loadSoftware } from '../../lib/sections';
+
+const entries = await loadSoftware();
+---
+
+<Site title="Software" description="Projects grouped by area." wide>
+	<TileList
+		items={entries.map((entry) => ({
+			href: `/software/${entry.id}/`,
+			title: entry.data.title,
+			description: entry.data.description,
+		}))}
+	/>
+</Site>

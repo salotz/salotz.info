@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+
+const { href, class: className, ...props } = Astro.props;
+
+function normalize(path: string): string {
+	const trimmed = path.replace(/\/+$/, '');
+	return trimmed === '' ? '/' : trimmed;
+}
+
+const current = normalize(Astro.url.pathname);
+const target = normalize(href?.toString() ?? '');
+const isActive = current === target || (target !== '/' && current.startsWith(`${target}/`));
+---
+
+<a href={href} class:list={[className, { active: isActive }]} {...props}>
+	<slot />
+</a>
+<style>
+	a {
+		display: inline-block;
+		text-decoration: none;
+	}
+
+	a.active {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+</style>

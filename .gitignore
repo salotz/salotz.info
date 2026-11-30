@@ -1,71 +1,39 @@
+# Astro / Node
+dist/
+.astro/
+node_modules/
+npm-debug.log*
 
-# Created by https://www.gitignore.io/api/nikola
-# Edit at https://www.gitignore.io/?templates=nikola
-
-### Nikola ###
-# gitignore template for Nikola static site generator
-# website: https://getnikola.com/
-
-.doit.db*
+# Python bytecode from project tasks
 *.py[cod]
-cache/
-output/
 
-# End of https://www.gitignore.io/api/nikola
+# PRJX host-local tree (salotz RFC 28)
+.local/
 
+# mise machine-local overrides / secrets
+.mise.local.toml
+mise.local.toml
 
-# Created by https://www.gitignore.io/api/emacs
-# Edit at https://www.gitignore.io/?templates=emacs
+# pitchfork machine-local overlays
+pitchfork.local.toml
+.config/pitchfork.local.toml
 
-### Emacs ###
-# -*- mode: gitignore; -*-
+# Agent harness scratch
+.agent-shell/
+
+# Emacs
 *~
 \#*\#
 /.emacs.desktop
 /.emacs.desktop.lock
 *.elc
-auto-save-list
-tramp
-.\#*
-
-# Org-mode
 .org-id-locations
 *_archive
+.\#*
 
-# flymake-mode
-*_flymake.*
+# env
+.env
+.env.production
 
-# eshell files
-/eshell/history
-/eshell/lastdir
-
-# elpa packages
-/elpa/
-
-# reftex files
-*.rel
-
-# AUCTeX auto folder
-/auto/
-
-# cask packages
-.cask/
-dist/
-
-# Flycheck
-flycheck_*.el
-
-# server auth directory
-/server/
-
-# projectiles files
-.projectile
-
-# directory configuration
-.dir-locals.el
-
-# network security
-/network-security.data
-
-
-# End of https://www.gitignore.io/api/emacs
+# OS
+.DS_Store
