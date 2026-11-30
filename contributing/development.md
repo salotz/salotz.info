@@ -35,10 +35,16 @@ Do not enable Pitchfork shell auto-start. Agents do not start the daemon unless 
 
 ## Deploy
 
-[`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) runs `npm ci` + `npm run build` (Node 24.20.0) on every branch and pull request. Only `master` uploads `dist/` and deploys to GitHub Pages.
+[`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs `npm ci` + `npm run build` (Node 24.20.0) on every branch and pull request. It never deploys.
 
-One-time on the GitHub repo: **Settings → Pages → Source = GitHub Actions**. Custom domain is [`public/CNAME`](../public/CNAME) (`salotz.info`). Do not set an Astro `base` path.
+[`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) is scheduled only on push to `master`.
 
+One-time on the GitHub repo:
+
+1. **Settings → Pages → Source = GitHub Actions**
+2. **Settings → Environments → github-pages → Deployment branches** — allow `master` (it still says `gh-pages` from Nikola)
+
+Custom domain is [`public/CNAME`](../public/CNAME) (`salotz.info`). Do not set an Astro `base` path.
 Do not deploy from a local `ghp-import` or a `gh-pages` branch.
 
 ## Content
