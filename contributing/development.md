@@ -33,6 +33,14 @@ Astro telemetry is disabled (`ASTRO_TELEMETRY_DISABLED`) so the CLI does not nee
 
 Do not enable Pitchfork shell auto-start. Agents do not start the daemon unless asked; they verify with `mise run build`. Prefer `mise run up` / `down` over raw `pitchfork` commands.
 
+## Deploy
+
+[`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) runs `npm ci` + `npm run build` (Node 24.20.0) on every branch and pull request. Only `master` uploads `dist/` and deploys to GitHub Pages.
+
+One-time on the GitHub repo: **Settings → Pages → Source = GitHub Actions**. Custom domain is [`public/CNAME`](../public/CNAME) (`salotz.info`). Do not set an Astro `base` path.
+
+Do not deploy from a local `ghp-import` or a `gh-pages` branch.
+
 ## Content
 
 See [content.md](./content.md) for posts and drafts.

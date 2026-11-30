@@ -176,36 +176,6 @@ td {
 	letter-spacing: 0.04em;
 }
 
-.home-index {
-	display: grid;
-	gap: 0;
-	margin: 0 0 2.5rem;
-	border-top: 1px solid var(--rule);
-}
-
-.home-index a {
-	display: grid;
-	grid-template-columns: 8.5rem 1fr;
-	gap: 1rem;
-	padding: 0.7rem 0;
-	border-bottom: 1px solid var(--rule);
-	text-decoration: none;
-	color: inherit;
-}
-
-.home-index a:hover {
-	color: var(--accent);
-}
-
-.home-index .label {
-	font-family: var(--font-ui);
-	font-weight: 700;
-}
-
-.home-index .blurb {
-	color: var(--muted);
-}
-
 .tiles {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
@@ -296,17 +266,4 @@ td {
 		grid-template-columns: 1fr;
 		gap: 0.15rem;
 	}
-}
-
-.sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
-	position: absolute !important;
-	height: 1px;
-	width: 1px;
-	overflow: hidden;
-	clip: rect(1px, 1px, 1px, 1px);
-	clip-path: inset(50%);
-	white-space: nowrap;
 }

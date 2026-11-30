@@ -26,3 +26,4 @@ This project follows [salotz/agent-guidelines](https://github.com/salotz/agent-g
 
 Do not start long-running preview servers unless the operator asks. Verify with `mise run build`.
 If a preview daemon is requested: `mise run up` / `down` / `status` (not `nohup`, not raw `pitchfork`). Foreground remains `mise run dev`.
+Production deploy is GitHub Actions → Pages (`.github/workflows/deploy.yml`). Do not start that from here.

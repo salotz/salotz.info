@@ -44,7 +44,7 @@ Last run: `mise run build` → `/`, `/software/`, `/portfolio/`, `/blog/` (3 pub
 
 - [ ] Local build; spot-check migrated pages
 - [ ] Link check on the output
-- [ ] Deploy per Q4 (Pages from CI)
+- [x] Deploy per Q4 (Pages from CI) — workflow added; operator still flips repo Pages source to GitHub Actions and pushes
 - [x] Remove all Dev.to junk (`devto.json`, plugin, metadata)
 - [x] Remove Nikola (`conf.py`, plugins, demo tree, Blog Launch, pages/posts/draft-posts)
 - [ ] Close-out: promote lasting choices to `design/decisions/` (or equivalent); do not cite plan `Q*` ids in product docs
