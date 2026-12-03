@@ -1,0 +1,14 @@
+---
+import { getEntry, render } from 'astro:content';
+import Site from '../layouts/Site.astro';
+
+const page = await getEntry('pages', 'consulting');
+if (!page) {
+	throw new Error('missing src/content/pages/consulting.mdoc');
+}
+const { Content } = await render(page);
+---
+
+<Site title={page.data.title} description={page.data.description}>
+	<Content />
+</Site>

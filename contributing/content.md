@@ -26,6 +26,7 @@ Set `draft: false` when the post should ship.
 | Collection | Path | URL |
 | --- | --- | --- |
 | About | `src/content/pages/about.mdoc` | `/` |
+| Consulting | `src/content/pages/consulting.mdoc` | `/consulting/` |
 | Software | `src/content/software/*.mdoc` | `/software/<slug>/` |
 
 Software's index is a tile list generated from frontmatter `title`, `description`, and `order`. Add a new `.mdoc` file in the collection to get a tile and a page.
