@@ -28,7 +28,7 @@ run = "hk uninstall || true"
 
 [tasks.dev]
 description = "Astro dev server with hot reload (foreground)"
-run = "npm run dev -- --host 127.0.0.1 --port 4321"
+run = "npm run dev -- --host 127.0.0.1 --port 61000"
 
 [tasks.up]
 description = "Start the Astro preview daemon (pitchfork)"
@@ -44,7 +44,7 @@ run = "pitchfork list"
 
 [tasks.dev-drafts]
 description = "Astro dev server including draft posts (SHOW_DRAFTS=1)"
-run = "SHOW_DRAFTS=1 npm run dev -- --host 127.0.0.1 --port 4321"
+run = "SHOW_DRAFTS=1 npm run dev -- --host 127.0.0.1 --port 61000"
 
 [tasks.new-post]
 description = "Create a draft Markdoc post under src/content/blog/"
@@ -56,7 +56,7 @@ run = "npm run build"
 
 [tasks.preview]
 description = "Serve the last production build"
-run = "npm run preview -- --host 127.0.0.1 --port 4321"
+run = "npm run preview -- --host 127.0.0.1 --port 61000"
 
 [tasks.check]
 description = "Run hk checks on the full tree (no writes)"

@@ -3,9 +3,16 @@
 # Named project daemons. Foreground recipe remains `mise run dev`.
 # Operator catalog: `mise run up` / `down` / `status` (not raw pitchfork).
 # https://pitchfork.jdx.dev/guides/mise-integration
+#
+# Namespace is the yerk replica id (personal/personal-website/master) with
+# "/" as "." — pitchfork qualified ids are only namespace/daemon.
+
+namespace = "personal.personal-website.master"
 
 [daemons.dev]
 run = "npm run dev -- --host 127.0.0.1 --port $PORT"
 mise = true
-port = 4321
-ready_http = { url = "http://127.0.0.1:4321/", timeout = "30s" }
+# Host reservation: first 10-port tranche (61000-61009).
+port = { expect = [61000], bump = 9 }
+# $PORT is not expanded in ready_http.url (pitchfork 2.36).
+ready_cmd = "curl -fsS --max-time 2 http://127.0.0.1:$PORT/"

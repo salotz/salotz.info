@@ -20,7 +20,7 @@ Astro telemetry is disabled (`ASTRO_TELEMETRY_DISABLED`) so the CLI does not nee
 
 | Task | What |
 | --- | --- |
-| `mise run dev` | Foreground Astro dev server, published posts only, [http://127.0.0.1:4321/](http://127.0.0.1:4321/) |
+| `mise run dev` | Foreground Astro dev server, published posts only, [http://127.0.0.1:61000/](http://127.0.0.1:61000/) |
 | `mise run dev-drafts` | Same server with `SHOW_DRAFTS=1` |
 | `mise run up` | Same as `dev`, as a Pitchfork daemon |
 | `mise run down` | Stop that daemon |
@@ -32,6 +32,8 @@ Astro telemetry is disabled (`ASTRO_TELEMETRY_DISABLED`) so the CLI does not nee
 | `mise run format` | hk fix those |
 
 Do not enable Pitchfork shell auto-start. Agents do not start the daemon unless asked; they verify with `mise run build`. Prefer `mise run up` / `down` over raw `pitchfork` commands.
+
+The Pitchfork namespace is the yerk replica id with `/` written as `.` (`personal.personal-website.master`), not the checkout folder name. Inside this tree, short ids still work (`dev`).
 
 ## Deploy
 
