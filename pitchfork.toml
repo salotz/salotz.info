@@ -6,12 +6,18 @@
 #
 # Namespace is the yerk replica id (personal/personal-website/master) with
 # "/" as "." — pitchfork qualified ids are only namespace/daemon.
+#
+# Preview: https://dev.personal-personal-website-master.localhost/
+# This file is at the git root (no daemon dir=). Register once:
+#   pitchfork config add ./pitchfork.toml --dir "$PWD" \
+#     --namespace personal.personal-website.master --label personal-personal-website-master
 
 namespace = "personal.personal-website.master"
 
 [daemons.dev]
-run = "npm run dev -- --host 127.0.0.1 --port $PORT"
 mise = true
+run = "npm run dev -- --host 127.0.0.1 --port $PORT"
+proxy = "dev"
 # Host reservation: first 10-port tranche (61000-61009).
 port = { expect = [61000], bump = 9 }
 # $PORT is not expanded in ready_http.url (pitchfork 2.36).
